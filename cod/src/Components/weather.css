@@ -1,178 +1,258 @@
-.konteyner {
-    padding: 40px;
+/* ==========================================================================
+   1. UMUMIY SOZLAMALAR (Reset & Base)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f9;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
-/* Qidiruv bo'limi */
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. ASOSIY KONTEYNER (Glassmorphism effekti bilan)
+   ========================================================================== */
+.konteyner {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   3. QIDIRUV PANELI (Search section)
+   ========================================================================== */
 .qidiruv-paneli {
-    margin-bottom: 30px;
     display: flex;
     gap: 12px;
+    margin-bottom: 25px;
 }
 
 .kirish-maydoni {
-    padding: 12px 18px;
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
     font-size: 16px;
-    border-radius: 8px;
-    border: 1px solid #d1d9e0;
-    width: 280px;
-    transition: 0.2s;
+    outline: none;
+    transition: background 0.3s ease;
+}
+
+.kirish-maydoni::placeholder {
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .kirish-maydoni:focus {
-    border-color: #0056b3;
-    outline: none;
-    box-shadow: 0 0 5px rgba(0, 86, 179, 0.2);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
 }
 
 .tugma {
-    padding: 12px 24px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #0056b3;
-    color: white;
+    padding: 0 24px;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
+    background: #00d2ff;
+    color: #fff;
+    font-size: 16px;
     font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* Vidjet asosiy qismi */
+.tugma:hover {
+    background: #00b4db;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+}
+
+.tugma:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   4. OB-HAVO VIDJETI (Weather card)
+   ========================================================================== */
 .vidjet {
-    width: 100%;
-    max-width: 650px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
+    animation: fadeIn 0.5s ease-in-out;
 }
 
 .vidjet-tepasi {
     display: flex;
     justify-content: space-between;
-    padding: 18px 25px;
-    border-bottom: 1px solid #edf2f7;
-    background: #fcfdfe;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .sarlavha {
-    font-size: 13px;
-    font-weight: 800;
-    color: #718096;
-    letter-spacing: 1px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .vaqt {
-    font-weight: 700;
-    color: #2d3748;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
 }
 
+/* Vidjet ichki qismi flexbox orqali */
 .vidjet-ichki {
     display: flex;
-    padding: 30px;
-    gap: 40px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
-/* Chap taraf - Harorat */
+/* Chap taraf: Ikonka va Harorat */
 .chap-taraf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     flex: 1;
 }
 
 .harorat-qatori {
     display: flex;
     align-items: center;
-    margin-left: -15px;
 }
 
 .havo-ikonka {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
 }
 
 .daraja-konteyner {
     display: flex;
-    align-items: flex-start;
 }
 
 .gradus {
-    font-size: 80px;
-    font-weight: 800;
+    font-size: 64px;
+    font-weight: 300;
     line-height: 1;
-    color: #1a202c;
 }
 
 .birliklar {
-    margin-top: 10px;
     display: flex;
     flex-direction: column;
+    margin-top: 8px;
 }
 
 .belgi {
-    font-size: 30px;
-    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
 }
 
 .selziy {
-    color: #a0aec0;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.sezilarli {
     font-size: 18px;
-    margin: 10px 0 20px 15px;
-    color: #2d3748;
+    font-weight: 600;
 }
 
 .holat-matni {
     font-size: 18px;
-    font-weight: 700;
-    color: #1a202c;
-    margin-bottom: 8px;
+    font-weight: 500;
+    margin-top: 5px;
+    text-align: center;
+    color: #f1f2f6;
 }
 
-.batafsil-link {
-    font-size: 12px;
-    font-weight: 800;
-    color: #1a202c;
-    cursor: pointer;
-}
-
-/* O'ng taraf - Tafsilotlar */
+/* O'ng taraf: Batafsil ma'lumotlar */
 .ong-taraf {
-    flex: 1.2;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 15px;
 }
 
 .malumot-qatori {
     display: flex;
     justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid #edf2f7;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .malumot-qatori.oxirgi {
     border-bottom: none;
+    padding-bottom: 0;
 }
 
 .label {
-    color: #4a5568;
-    font-size: 16px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .qiymat {
-    font-weight: 700;
-    color: #1a202c;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.sariq {
-    color: #dd6b20;
+/* ==========================================================================
+   5. RESPONSIVE DIZAYN (Mobil qurilmalar uchun)
+   ========================================================================== */
+@media (max-width: 480px) {
+    .konteyner {
+        padding: 20px;
+    }
+
+    .qidiruv-paneli {
+        flex-direction: column; /* Input va tugma ustma-ust tushadi */
+        gap: 10px;
+    }
+
+    .kirish-maydoni, .tugma {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .vidjet-ichki {
+        flex-direction: column; /* Chap va o'ng tomon ustma-ust tushadi */
+        gap: 25px;
+    }
+
+    .chap-taraf {
+        width: 100%;
+    }
+
+    .ong-taraf {
+        width: 100%;
+    }
 }
 
+/* ==========================================================================
+   6. ANIMATSIYA (Yumshoq ochilish effekti)
+   ========================================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
